@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fades4You — Barbershop</title>
+<meta name="description" content="Fades4You Barbershop — book your cut online, see our work, and find us.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" id="siteNav">
+  <div class="wrap">
+    <a href="#home" class="brand">
+      <div class="pole" aria-hidden="true">
+        <span class="pole__cap pole__cap--top"></span>
+        <span class="pole__stripes"></span>
+        <span class="pole__cap pole__cap--bottom"></span>
+      </div>
+      <span class="brand-name">Fades4You</span>
+    </a>
+    <div class="nav-links">
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#find">Find Us</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" id="callBtn" class="btn btn-outline"><span class="txt">Call</span></a>
+      <a href="#book" class="btn btn-primary">Book Now</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero__content">
+    <div class="pole pole--lg" aria-hidden="true">
+      <span class="pole__cap pole__cap--top"></span>
+      <span class="pole__stripes"></span>
+      <span class="pole__cap pole__cap--bottom"></span>
+    </div>
+    <div class="eyebrow">Kyle, Texas</div>
+    <h1>Fades4You</h1>
+    <p class="tag">Sharp fades, clean lineups, no wasted time. Book online and walk straight to the chair.</p>
+    <div class="hero__ctas">
+      <a href="#book" class="btn btn-primary">Book an Appointment</a>
+      <a href="#" id="callBtn2" class="btn btn-outline">Call the Shop</a>
+    </div>
+    <a href="#" id="igLink" target="_blank" rel="noopener" class="hero__ig">Follow on Instagram</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Our Work</div>
+        <h2>Fresh cuts, every day</h2>
+        <p>Tap any photo to see it full size.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Reviews</div>
+        <h2>What clients are saying</h2>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="book">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Book an Appointment</div>
+        <h2>Reserve your chair</h2>
+        <p>Your request starts as <b>Pending</b> and becomes <b>Confirmed</b> once the shop locks it in — check status anytime below.</p>
+      </div>
+
+      <div class="book-layout">
+        <div class="card">
+          <form id="bookingForm">
+            <div class="field-row">
+              <div class="field">
+                <label for="nameInput">Full name</label>
+                <input id="nameInput" name="name" type="text" required autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="phoneInput">Phone number</label>
+                <input id="phoneInput" name="phone" type="tel" required autocomplete="tel" placeholder="(512) 555-0100">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="emailInput">Email <span class="hint">(optional)</span></label>
+              <input id="emailInput" name="email" type="email" autocomplete="email">
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="barberSelect">Barber</label>
+                <select id="barberSelect" name="barber" required></select>
+              </div>
+              <div class="field">
+                <label for="serviceSelect">Service</label>
+                <select id="serviceSelect" name="service"></select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="dateInput">Date</label>
+                <input id="dateInput" name="date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="timeInput">Time</label>
+                <input id="timeInput" name="time" type="time" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="notesInput">Notes <span class="hint">(optional)</span></label>
+              <textarea id="notesInput" name="notes" placeholder="Anything we should know?"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Request Booking</button>
+            <div id="bookingMsg" class="form-msg"></div>
+            <div id="bookingTicket"></div>
+          </form>
+        </div>
+
+        <div class="card alt">
+          <h3 style="font-size:1.4rem;">Check your booking status</h3>
+          <p style="font-size:0.9rem; margin-top:8px;">Enter the phone number you booked with.</p>
+          <form id="lookupForm" style="margin-top:16px;">
+            <div class="field">
+              <label for="lookupPhone">Phone number</label>
+              <input id="lookupPhone" name="phone" type="tel" required placeholder="(512) 555-0100">
+            </div>
+            <button type="submit" class="btn btn-outline btn-block">Check Status</button>
+          </form>
+          <div id="lookupMsg" class="form-msg"></div>
+          <div id="lookupList" class="lookup-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="find">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Find Us</div>
+        <h2>Come see us</h2>
+      </div>
+      <div class="find-grid">
+        <div class="map-frame">
+          <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Fades4You location map"></iframe>
+        </div>
+        <div class="find-details">
+          <h3>Fades4You Barbershop</h3>
+          <ul class="find-list">
+            <li><span>Address</span><span id="addressText"></span></li>
+            <li><span>Phone</span><span id="phoneText"></span></li>
+          </ul>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="#" id="mapsLink" target="_blank" rel="noopener" class="btn btn-primary">Open in Google Maps</a>
+            <a href="#" id="callBtn3" class="btn btn-outline">Call the Shop</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    Fades4You Barbershop · <span id="addressTextFooter"></span> · <span id="phoneTextFooter"></span>
+    · <a href="#" id="igLinkFooter" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+/* =========================================================================
+   FADES4YOU — CONFIG + LOGIC (inline, single file)
+   Search "TODO" for the handful of real values still needed.
+   ========================================================================= */
+
+const CONFIG = {
+  phone: "+15125550100",          // TODO: real number, E.164 format
+  phoneDisplay: "(512) 555-0100", // TODO: same number, formatted
+  instagramUrl: "https://www.instagram.com/fades4youbarbershop",
+  mapsUrl: "https://maps.app.goo.gl/VgB3Akv1FCWH4nA36?g_st=ic",
+  mapsEmbedQuery: "Fades4You Barbershop, Kyle, TX",
+  addressDisplay: "Kyle, TX", // TODO: full street address
+
+  barbers: [
+    "No preference — any available barber",
+    "Barber 1", // TODO: real barber names
+    "Barber 2",
+    "Barber 3"
+  ],
+  services: ["Haircut", "Haircut & Beard", "Beard Trim / Lineup", "Kids Haircut", "Not sure yet"],
+
+  // Placeholders for now — send your real photos over and these six lines
+  // are the only thing that needs to change (just swap each URL).
+  gallery: [
+    "https://picsum.photos/seed/fades4you-1/700/900",
+    "https://picsum.photos/seed/fades4you-2/700/700",
+    "https://picsum.photos/seed/fades4you-3/700/900",
+    "https://picsum.photos/seed/fades4you-4/700/700",
+    "https://picsum.photos/seed/fades4you-5/700/900",
+    "https://picsum.photos/seed/fades4you-6/700/700"
+  ],
+
+  reviews: [
+    { name: "Marcus D.", rating: 5, text: "Cleanest fade I've gotten in Kyle, hands down. Booked online and was in the chair five minutes after I walked in." },
+    { name: "Jalen R.", rating: 5, text: "My son's first real haircut and the barber was so patient with him. We're regulars now." },
+    { name: "Chris O.", rating: 5, text: "Booking on the site is easy and they text you back fast. Lineup was razor sharp." },
+    { name: "Andre P.", rating: 4, text: "Great atmosphere, good music, better cuts. Wait was a little longer on a Saturday but worth it." }
+  ]
+};
+
+/* ---- Booking storage (localStorage demo — swap for a real backend when ready) */
+const Store = {
+  KEY: "f4y_bookings",
+  read() { try { return JSON.parse(localStorage.getItem(this.KEY) || "[]"); } catch (e) { return []; } },
+  write(list) { localStorage.setItem(this.KEY, JSON.stringify(list)); },
+  create(data) {
+    const list = this.read();
+    const record = {
+      id: "b_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      Name: data.name, Phone: data.phone, Email: data.email || "",
+      Barber: data.barber, Service: data.service || "",
+      Date: data.date, Time: data.time, Notes: data.notes || "",
+      Status: "Pending", CreatedAt: new Date().toISOString()
+    };
+    list.unshift(record);
+    this.write(list);
+    return record;
+  },
+  byPhone(phone) {
+    const cleaned = phone.replace(/\D/g, "");
+    return this.read().filter(b => b.Phone.replace(/\D/g, "") === cleaned);
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  wireContactAndMap();
+  wireNav();
+  renderGallery();
+  renderReviews();
+  populateBookingForm();
+  wireLightbox();
+  wireBookingForm();
+  wireLookupForm();
+});
+
+function wireContactAndMap() {
+  ["callBtn", "callBtn2", "callBtn3"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.href = `tel:${CONFIG.phone}`;
+  });
+  ["igLink", "igLinkFooter"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.href = CONFIG.instagramUrl;
+  });
+  document.getElementById("mapsLink").href = CONFIG.mapsUrl;
+  document.getElementById("addressText").textContent = CONFIG.addressDisplay;
+  document.getElementById("addressTextFooter").textContent = CONFIG.addressDisplay;
+  document.getElementById("phoneText").textContent = CONFIG.phoneDisplay;
+  document.getElementById("phoneTextFooter").textContent = CONFIG.phoneDisplay;
+  document.getElementById("mapFrame").src = `https://www.google.com/maps?q=${encodeURIComponent(CONFIG.mapsEmbedQuery)}&output=embed`;
+}
+
+function wireNav() {
+  const nav = document.getElementById("siteNav");
+  const toggle = document.getElementById("navToggle");
+  toggle.addEventListener("click", () => nav.classList.toggle("open"));
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => nav.classList.remove("open")));
+}
+
+function renderGallery() {
+  const grid = document.getElementById("galleryGrid");
+  grid.innerHTML = CONFIG.gallery.map((src, i) =>
+    `<button class="gallery-item" data-src="${src}" style="background-image:url('${src}')" aria-label="Open photo ${i + 1}"></button>`
+  ).join("");
+}
+
+function wireLightbox() {
+  const grid = document.getElementById("galleryGrid");
+  const lightbox = document.getElementById("lightbox");
+  const img = document.getElementById("lightboxImg");
+  grid.addEventListener("click", e => {
+    const item = e.target.closest(".gallery-item");
+    if (!item) return;
+    img.src = item.dataset.src;
+    lightbox.classList.add("open");
+  });
+  function close() { lightbox.classList.remove("open"); img.src = ""; }
+  document.getElementById("lightboxClose").addEventListener("click", close);
+  lightbox.addEventListener("click", e => { if (e.target === lightbox) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+}
+
+function renderReviews() {
+  document.getElementById("reviewsGrid").innerHTML = CONFIG.reviews.map(r => `
+    <div class="review-card">
+      <div class="stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
+      <p class="quote">"${escapeHtml(r.text)}"</p>
+      <div class="who">${escapeHtml(r.name)}</div>
+    </div>`).join("");
+}
+
+function populateBookingForm() {
+  document.getElementById("barberSelect").innerHTML = CONFIG.barbers.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
+  document.getElementById("serviceSelect").innerHTML = CONFIG.services.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+  document.getElementById("dateInput").min = new Date().toISOString().slice(0, 10);
+}
+
+function wireBookingForm() {
+  const form = document.getElementById("bookingForm");
+  const msg = document.getElementById("bookingMsg");
+  const ticketWrap = document.getElementById("bookingTicket");
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    msg.textContent = ""; msg.className = "form-msg";
+    const data = {
+      name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(),
+      barber: form.barber.value, service: form.service.value,
+      date: form.date.value, time: form.time.value, notes: form.notes.value.trim()
+    };
+    if (!data.name || !data.phone || !data.barber || !data.date || !data.time) {
+      msg.textContent = "Please fill in your name, phone, barber, date and time.";
+      msg.classList.add("error");
+      return;
+    }
+    const record = Store.create(data);
+    msg.textContent = "Request sent! We'll confirm shortly — check its status below anytime.";
+    msg.classList.add("success");
+    ticketWrap.innerHTML = `
+      <div class="ticket">
+        <div class="ticket-row"><span>Name</span><b>${escapeHtml(record.Name)}</b></div>
+        <div class="ticket-row"><span>Barber</span><b>${escapeHtml(record.Barber)}</b></div>
+        <div class="ticket-row"><span>Date</span><b>${escapeHtml(record.Date)} at ${escapeHtml(record.Time)}</b></div>
+        <div class="ticket-row"><span>Status</span><span class="status-pill status-${record.Status}">${record.Status}</span></div>
+      </div>`;
+    form.reset();
+    populateBookingForm();
+    document.getElementById("lookupPhone").value = data.phone;
+  });
+}
+
+function wireLookupForm() {
+  const form = document.getElementById("lookupForm");
+  const list = document.getElementById("lookupList");
+  const msg = document.getElementById("lookupMsg");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const phone = form.phone.value.trim();
+    list.innerHTML = ""; msg.textContent = "";
+    if (!phone) return;
+    const bookings = Store.byPhone(phone);
+    if (!bookings.length) { msg.textContent = "No bookings found for that number yet."; return; }
+    list.innerHTML = bookings.map(b => `
+      <div class="ticket">
+        <div class="ticket-row"><span>Barber</span><b>${escapeHtml(b.Barber)}</b></div>
+        <div class="ticket-row"><span>Date</span><b>${escapeHtml(b.Date)} at ${escapeHtml(b.Time)}</b></div>
+        <div class="ticket-row"><span>Status</span><span class="status-pill status-${b.Status}">${b.Status}</span></div>
+      </div>`).join("");
+  });
+}
+
+function escapeHtml(str = "") {
+  return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+</script>
+</body>
+</html>
